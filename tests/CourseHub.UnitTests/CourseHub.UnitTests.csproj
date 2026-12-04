@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Shouldly" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="Shouldly" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\BuildingBlocks\Domain\CourseHub.BuildingBlocks.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Users\Domain\CourseHub.Modules.Users.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Courses\Domain\CourseHub.Modules.Courses.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Enrollment\Domain\CourseHub.Modules.Enrollment.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Billing\Domain\CourseHub.Modules.Billing.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Notifications\Domain\CourseHub.Modules.Notifications.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

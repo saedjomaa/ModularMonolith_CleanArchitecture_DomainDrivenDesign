@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\CourseHub.Modules.Users.Domain.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Application\CourseHub.BuildingBlocks.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CourseHub.Modules.Users.Infrastructure" />
+    <InternalsVisibleTo Include="CourseHub.Modules.Users.Presentation" />
+    <InternalsVisibleTo Include="CourseHub.UnitTests" />
+  </ItemGroup>
+
+</Project>

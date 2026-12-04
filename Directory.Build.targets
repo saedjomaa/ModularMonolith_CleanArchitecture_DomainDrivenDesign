@@ -1,0 +1,18 @@
+<Project>
+
+  <!--
+    Short names for the files the SDK generates under out/obj/<project>/debug/ (see Directory.Build.props).
+    By default each name starts with the full project name, e.g.
+    "CourseHub.Modules.Notifications.IntegrationEvents.GlobalUsings.g.cs", which pushed the path over
+    260 characters. dotnet build accepts that; Visual Studio does not read the file, so its editor
+    lost the implicit usings ("using System;" ...) and the analyzer settings.
+    Each project already has its own folder, so the project name in the file name adds nothing.
+  -->
+  <PropertyGroup>
+    <GeneratedGlobalUsingsFile>$(IntermediateOutputPath)GlobalUsings.g.cs</GeneratedGlobalUsingsFile>
+    <GeneratedAssemblyInfoFile>$(IntermediateOutputPath)AssemblyInfo.cs</GeneratedAssemblyInfoFile>
+    <GeneratedMSBuildEditorConfigFile>$(IntermediateOutputPath)Build.editorconfig</GeneratedMSBuildEditorConfigFile>
+    <TargetFrameworkMonikerAssemblyAttributesPath>$(IntermediateOutputPath)TfmAttributes.cs</TargetFrameworkMonikerAssemblyAttributesPath>
+  </PropertyGroup>
+
+</Project>

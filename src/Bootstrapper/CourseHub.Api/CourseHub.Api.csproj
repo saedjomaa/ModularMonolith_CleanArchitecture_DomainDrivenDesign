@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Scalar.AspNetCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\Infrastructure\CourseHub.BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\Presentation\CourseHub.BuildingBlocks.Presentation.csproj" />
+    <ProjectReference Include="..\..\Modules\Users\Infrastructure\CourseHub.Modules.Users.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Users\Presentation\CourseHub.Modules.Users.Presentation.csproj" />
+    <ProjectReference Include="..\..\Modules\Courses\Infrastructure\CourseHub.Modules.Courses.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Courses\Presentation\CourseHub.Modules.Courses.Presentation.csproj" />
+    <ProjectReference Include="..\..\Modules\Enrollment\Infrastructure\CourseHub.Modules.Enrollment.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Enrollment\Presentation\CourseHub.Modules.Enrollment.Presentation.csproj" />
+    <ProjectReference Include="..\..\Modules\Billing\Infrastructure\CourseHub.Modules.Billing.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Billing\Presentation\CourseHub.Modules.Billing.Presentation.csproj" />
+    <ProjectReference Include="..\..\Modules\Notifications\Infrastructure\CourseHub.Modules.Notifications.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Notifications\Presentation\CourseHub.Modules.Notifications.Presentation.csproj" />
+  </ItemGroup>
+
+</Project>

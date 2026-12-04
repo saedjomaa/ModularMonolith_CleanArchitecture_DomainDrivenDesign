@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Application\CourseHub.Modules.Users.Application.csproj" />
+    <ProjectReference Include="..\IntegrationEvents\CourseHub.Modules.Users.IntegrationEvents.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Infrastructure\CourseHub.BuildingBlocks.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CourseHub.UnitTests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,66 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="AGENTS.md" />
+    <File Path="CLAUDE.md" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="README.md" />
+    <File Path="docs/Architecture.md" />
+    <File Path="docs/Conventions.md" />
+    <File Path="docs/Domain.md" />
+    <File Path="docs/Phases.md" />
+    <File Path="docs/Requirements.md" />
+    <File Path="docs/TestPlan.ar.md" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Bootstrapper/">
+    <Project Path="src/Bootstrapper/CourseHub.Api/CourseHub.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/Domain/CourseHub.BuildingBlocks.Domain.csproj" />
+    <Project Path="src/BuildingBlocks/Application/CourseHub.BuildingBlocks.Application.csproj" />
+    <Project Path="src/BuildingBlocks/Infrastructure/CourseHub.BuildingBlocks.Infrastructure.csproj" />
+    <Project Path="src/BuildingBlocks/Presentation/CourseHub.BuildingBlocks.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Users/">
+    <Project Path="src/Modules/Users/Domain/CourseHub.Modules.Users.Domain.csproj" />
+    <Project Path="src/Modules/Users/Application/CourseHub.Modules.Users.Application.csproj" />
+    <Project Path="src/Modules/Users/Infrastructure/CourseHub.Modules.Users.Infrastructure.csproj" />
+    <Project Path="src/Modules/Users/Presentation/CourseHub.Modules.Users.Presentation.csproj" />
+    <Project Path="src/Modules/Users/IntegrationEvents/CourseHub.Modules.Users.IntegrationEvents.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Courses/">
+    <Project Path="src/Modules/Courses/Domain/CourseHub.Modules.Courses.Domain.csproj" />
+    <Project Path="src/Modules/Courses/Application/CourseHub.Modules.Courses.Application.csproj" />
+    <Project Path="src/Modules/Courses/Infrastructure/CourseHub.Modules.Courses.Infrastructure.csproj" />
+    <Project Path="src/Modules/Courses/Presentation/CourseHub.Modules.Courses.Presentation.csproj" />
+    <Project Path="src/Modules/Courses/IntegrationEvents/CourseHub.Modules.Courses.IntegrationEvents.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Enrollment/">
+    <Project Path="src/Modules/Enrollment/Domain/CourseHub.Modules.Enrollment.Domain.csproj" />
+    <Project Path="src/Modules/Enrollment/Application/CourseHub.Modules.Enrollment.Application.csproj" />
+    <Project Path="src/Modules/Enrollment/Infrastructure/CourseHub.Modules.Enrollment.Infrastructure.csproj" />
+    <Project Path="src/Modules/Enrollment/Presentation/CourseHub.Modules.Enrollment.Presentation.csproj" />
+    <Project Path="src/Modules/Enrollment/IntegrationEvents/CourseHub.Modules.Enrollment.IntegrationEvents.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Billing/">
+    <Project Path="src/Modules/Billing/Domain/CourseHub.Modules.Billing.Domain.csproj" />
+    <Project Path="src/Modules/Billing/Application/CourseHub.Modules.Billing.Application.csproj" />
+    <Project Path="src/Modules/Billing/Infrastructure/CourseHub.Modules.Billing.Infrastructure.csproj" />
+    <Project Path="src/Modules/Billing/Presentation/CourseHub.Modules.Billing.Presentation.csproj" />
+    <Project Path="src/Modules/Billing/IntegrationEvents/CourseHub.Modules.Billing.IntegrationEvents.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Notifications/">
+    <Project Path="src/Modules/Notifications/Domain/CourseHub.Modules.Notifications.Domain.csproj" />
+    <Project Path="src/Modules/Notifications/Application/CourseHub.Modules.Notifications.Application.csproj" />
+    <Project Path="src/Modules/Notifications/Infrastructure/CourseHub.Modules.Notifications.Infrastructure.csproj" />
+    <Project Path="src/Modules/Notifications/Presentation/CourseHub.Modules.Notifications.Presentation.csproj" />
+    <Project Path="src/Modules/Notifications/IntegrationEvents/CourseHub.Modules.Notifications.IntegrationEvents.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CourseHub.ArchitectureTests/CourseHub.ArchitectureTests.csproj" />
+    <Project Path="tests/CourseHub.UnitTests/CourseHub.UnitTests.csproj" />
+  </Folder>
+</Solution>
+

@@ -1,0 +1,27 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+
+    <!--
+      Build output (bin, obj) for every project goes to ./out/<short name>/, not to each project's bin/obj.
+      This folder's path is already 151 characters, and Windows paths must stay under 260 (MAX_PATH):
+      - under src/.../bin/Debug/net11.0/runtimes/... the native SqlClient DLL reached 257 characters
+        and failed to load;
+      - with the default ./artifacts/<full project name>/ the generated *.GlobalUsings.g.cs (the implicit
+        "using System;" etc.) and *.nuget.g.props were over 260. dotnet build read them, Visual Studio
+        did not, and its editor reported missing usings everywhere.
+      So: a short root ("out") and a short folder per project, e.g. CourseHub.Modules.Notifications.IntegrationEvents
+      builds into out/obj/Notifications.Events/. Directory.Build.targets shortens the generated file names too.
+    -->
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)out</ArtifactsPath>
+    <ArtifactsProjectName>$(MSBuildProjectName.Replace('CourseHub.Modules.', '').Replace('CourseHub.', '').Replace('IntegrationEvents', 'Events').Replace('Infrastructure', 'Infra'))</ArtifactsProjectName>
+  </PropertyGroup>
+
+</Project>

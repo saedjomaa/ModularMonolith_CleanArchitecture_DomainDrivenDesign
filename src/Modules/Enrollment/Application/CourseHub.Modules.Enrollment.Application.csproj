@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\CourseHub.Modules.Enrollment.Domain.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Application\CourseHub.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\..\Courses\IntegrationEvents\CourseHub.Modules.Courses.IntegrationEvents.csproj" />
+    <ProjectReference Include="..\..\Users\IntegrationEvents\CourseHub.Modules.Users.IntegrationEvents.csproj" />
+    <ProjectReference Include="..\..\Billing\IntegrationEvents\CourseHub.Modules.Billing.IntegrationEvents.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CourseHub.Modules.Enrollment.Infrastructure" />
+    <InternalsVisibleTo Include="CourseHub.Modules.Enrollment.Presentation" />
+    <InternalsVisibleTo Include="CourseHub.UnitTests" />
+  </ItemGroup>
+
+</Project>
