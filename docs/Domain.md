@@ -3,7 +3,7 @@
 This file is the heart of the DDD approach: the model is described here, in the business's own words, and the code follows it.
 When the model changes, change this file first.
 
-Reading order for someone learning DDD: §1 language → §2 subdomains → §3 bounded contexts → §4 context map → §5 aggregates → §6 events.
+Reading order for someone learning DDD: §1 language → §2 subdomains → §3 bounded contexts → §4 context map → §5.0 rich vs anemic model → §5 aggregates → §6 events.
 
 ---
 
@@ -112,7 +112,48 @@ Every integration event is a **Published Language**: a stable public record in t
 
 ## 5. Aggregates (tactical design)
 
-Rules of thumb used here:
+### 5.0 Rich model, not anemic
+
+There are two ways to put business logic in code:
+
+| | Anemic domain model | Rich domain model (used here) |
+|---|---|---|
+| The entity | Data only: public getters **and setters**, no behaviour | Data **and** the behaviour that changes it; setters are `private` |
+| Business rules live in | Services / handlers around the entity (`CourseService.Publish(course)`) | The entity itself (`course.Publish(actor, now)`) |
+| Invalid state | Possible: any code can write `course.Status = Published` without a price | Impossible from outside: the only way to change `Status` is a method that checks the rules first |
+| Finding a rule | Search every service that touches the entity | Read the aggregate (and its `Rules/` folder) |
+| Testing a rule | Needs the service and often its dependencies (repository, mocks) | `new Course(...)` → call the method → check the `Result`. No DI, no database (`tests/CourseHub.UnitTests`) |
+| Language | Generic verbs: `Save`, `UpdateStatus`, `SetPrice` | Ubiquitous language: `Publish`, `Enroll`, `PromoteFromWaitlist`, `Refund` |
+
+An anemic model is not "wrong" in general: for plain CRUD with no rules it is simpler. Martin Fowler calls it an **anti-pattern** when a project *says* it does DDD but keeps all the rules in services. Then you pay for the domain layer and get none of its protection.
+
+What it looks like here, using `Course.Publish` (`src/Modules/Courses/Domain/Courses/Course.cs`) as the example:
+
+```csharp
+// Anemic: the handler decides, the entity obeys.
+if (course.InstructorId != actor) return Forbidden;
+if (course.Status == CourseStatus.Published) return Conflict;
+if (course.Price is null) return Validation;
+course.Status = CourseStatus.Published;   // public setter: anyone can skip the checks above
+course.PublishedAt = now;
+
+// Rich: the handler asks, the entity decides.
+var result = course.Publish(actor, now);  // checks CRS-03, CRS-05 and "publish once", sets the state, raises CoursePublishedDomainEvent
+```
+
+How this project keeps the model rich:
+- **Private setters** on every aggregate and entity; state changes only through methods named in the ubiquitous language (§1).
+- **Business rules as classes** (`IBusinessRule` + `CheckRule`, in each aggregate's `Rules/`), checked inside the method that needs them.
+- **Value objects validate themselves** (`Email`, `CoursePrice`, `Money`): an invalid value cannot be created, so the aggregate never has to check it again.
+- **Factory methods** (`Course.Create`, `Invoice.Issue`, `CourseSeats.Open`) instead of public constructors, so a new aggregate starts valid.
+- **Domain events are raised by the aggregate** (`Raise(...)`), not by the handler, so an event can't be forgotten or raised for a change that didn't happen.
+- **Application handlers stay thin**: load the aggregate → call its method → commit (the four-step handler shape and "No business rules in handlers" in `Conventions.md`). If a handler starts holding `if` statements about business state, the rule belongs in the domain.
+- **Architecture tests** keep aggregates `sealed` and the Domain free of infrastructure (`tests/CourseHub.ArchitectureTests`).
+
+**Thin is not anemic.** Users and Notifications have small models (§2: generic subdomains), but they are still rich: `UserProfile.Update` decides whether anything changed before raising an event, and `Message.Record` and `MessageComposer` own the message rules. A model's *size* follows the subdomain's value; *where the rules live* is the same everywhere.
+
+### Aggregate rules of thumb
+
 - An aggregate is a **consistency boundary**: everything inside is always valid after a method call.
 - One transaction changes **one** aggregate.
 - Reference other aggregates **by id only** (`CourseId`, never a `Course` object).
